@@ -16,7 +16,9 @@ preview/
   figure_3_3_valid_sample_spatial_distribution.png
 ```
 
-划分文件均为 CSV，以 `sample_id` 作为样本级关联键，并保留 GlobalGeoTree 的四层级标签、坐标、来源、观测年份和有效性字段。影像文件名可通过开头的数字 `sample_id` 与 CSV 记录对应。
+划分文件均为 CSV，以 `sample_id` 作为样本级关联键，并保留 GlobalGeoTree 的四层级标签、坐标、来源、观测年份和有效性字段。影像文件名可通过开头的数字 `sample_id` 与 CSV 记录对应。CSV 定义了各论文实验实际使用的样本。
+
+Hugging Face 发布中还包含名为 `source_image_manifest` 的本地完整处理后影像池清单，以及范围大于单个论文划分的原始标签/Geo 归档。用户应先选择目标划分，再按 `sample_id` 筛选影像清单和标签记录；完整源池本身不应直接视为训练集或测试集。
 
 ## 数据集配置
 

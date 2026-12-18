@@ -24,7 +24,14 @@ preview/
 The split files are CSV files with `sample_id` as the sample-level join key.
 They retain the four-level GlobalGeoTree labels, coordinates, source,
 observation year and validity fields. Image filenames can be matched to the
-CSV records through their numeric `sample_id` prefix.
+CSV records through their numeric `sample_id` prefix. The CSVs define the
+paper-aligned samples used by each experiment.
+
+The Hugging Face release also contains a `source_image_manifest` describing
+the complete local processed image pool, and original label/Geo archives that
+are broader than an individual paper split. Use a selected split CSV to filter
+the source manifest and annotation records by `sample_id`; do not treat the
+complete source pools as a training or test set by themselves.
 
 ## Dataset configurations
 
