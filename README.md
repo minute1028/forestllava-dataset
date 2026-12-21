@@ -3,68 +3,107 @@
 中文版：[README.zh-CN.md](README.zh-CN.md)
 
 Forest-LLaVA is a multimodal remote-sensing dataset for tree-species
-recognition and structured vision-language research. This GitHub repository
-contains the paper-aligned split CSV files and lightweight preview materials.
-The complete processed Optical, MSI and SAR image archives, together with the
-labels and Geo records, are available from the [Forest-LLaVA Hugging Face
-Dataset repository](https://huggingface.co/datasets/minute1028/forestllava-dataset).
+recognition and structured vision-language research. This repository provides
+the paper-aligned split CSV files, lightweight previews, and language-stage
+instruction data. Processed Optical, MSI and SAR image archives together with
+the annotation records are available from the
+[Forest-LLaVA Hugging Face Dataset repository](https://huggingface.co/datasets/minute1028/forestllava-dataset).
 
 ## Repository contents
 
-```text
-splits/
-  us50_formal/             # US-50 formal, class-stratified split
-  us50_spatial_holdout/    # US-50 0.25° blocks + 1 km train/evaluation buffer
-  us200_common_oms/        # US-200 common-OMS split
-preview/
-  figure_3_2_multimodal_patch_example.png
-  figure_3_3_valid_sample_spatial_distribution.png
-```
+    splits/
+      us50_formal/             # US-50 class-stratified split
+      us50_spatial_holdout/    # US-50 spatial-block split with a 1 km buffer
+      us200_common_oms/        # US-200 common-OMS split
+    preview/
+      figure_3_2_multimodal_patch_example.png
+      figure_3_3_valid_sample_spatial_distribution.png
+      figure_4_instruction_example.png
+    instructions/
+      train.jsonl.gz
+      val.jsonl.gz
+      val_queries.jsonl.gz
+      test_queries.jsonl.gz
+      candidates/
+        train_top10.jsonl.gz
+        val_top10.jsonl.gz
+        test_top10.jsonl.gz
+      train_scenes.json.gz
+      val_scenes.json.gz
+      test_scenes.json.gz
+      species_profiles.json.gz
+      manifest.json
 
-The split files are CSV files with `sample_id` as the sample-level join key.
-They retain the four-level GlobalGeoTree labels, coordinates, source,
-observation year and validity fields. Image filenames can be matched to the
-CSV records through their numeric `sample_id` prefix. The CSVs define the
-paper-aligned samples used by each experiment.
-
-The Hugging Face release also contains a `source_image_manifest` describing
-the complete local processed image pool, and original label/Geo archives that
-are broader than an individual paper split. Use a selected split CSV to filter
-the source manifest and annotation records by `sample_id`; do not treat the
-complete source pools as a training or test set by themselves.
+Split CSV files use sample_id as the sample-level join key. They retain the
+four GlobalGeoTree taxonomy levels, coordinates, source, observation year and
+validity fields. Image filenames can be matched to split records through their
+numeric sample_id prefix.
 
 ## Dataset configurations
 
 | Configuration | Train | Validation | Test | Species | Role |
 |---|---:|---:|---:|---:|---|
-| US-50 formal | 36,312 | 4,552 | 4,551 | 50 | Main class-stratified benchmark |
+| US-50 class-stratified | 36,312 | 4,552 | 4,551 | 50 | Main class-stratified benchmark |
 | US-50 spatial hold-out | 35,611 | 4,806 | 4,686 | 50 | Spatial-sensitivity protocol |
 | US-200 common-OMS | 138,721 | 17,248 | 17,386 | 200 | Expanded-class benchmark |
 
-The formal split prioritizes class coverage and approximate within-class
-balance, and does not guarantee spatial independence. The spatial hold-out
-uses 0.25° spatial blocks and a 1 km centre-to-centre buffer between training
-and validation/test samples. It reuses the US-50 image pool and is not a
-strict cross-region or cross-ecoregion generalization benchmark. US-200
-contains the US-50 records; the two configurations therefore share some image
-patches in the Hugging Face archives so that each configuration can be
-downloaded independently.
+The class-stratified split prioritizes class coverage and approximate
+within-class balance. It does not guarantee spatial independence. The spatial
+hold-out uses 0.25° spatial blocks and a 1 km centre-to-centre buffer between
+training and validation/test samples. US-200 includes the US-50 records, so
+the two configurations share some image patches.
 
 ## Data sources and modalities
 
 Each record is associated with a common 60 m × 60 m ground patch from three
-public remote-sensing products:
+public remote-sensing products.
 
-- **Optical:** USDA Farm Service Agency National Agriculture Imagery Program
-  (NAIP) aerial imagery;
-- **MSI:** Sentinel-2 Level-2A multispectral imagery;
-- **SAR:** Sentinel-1 GRD dual-polarization radar imagery.
+- **Optical** uses USDA Farm Service Agency National Agriculture Imagery
+  Program (NAIP) aerial imagery.
+- **MSI** uses Sentinel-2 Level-2A multispectral imagery.
+- **SAR** uses Sentinel-1 GRD dual-polarization radar imagery.
 
-The Hugging Face release contains processed TIFF patches rather than the
-original provider archives. Optical, MSI and SAR files are organized under
-separate `us50/` and `us200/` directories, with per-modality shard manifests
-and SHA-256 checksums. The labels and geographic/environmental records are
-provided as two compact archives under `annotations/`.
+The Hugging Face release contains processed TIFF patches. Optical, MSI and SAR
+files are organized under separate configuration and modality directories,
+with per-modality manifests and SHA-256 checksums. Labels and geographic
+environment records are provided as compact archives.
+
+## Language-stage instruction data
+
+The instruction files contain structured species-answer supervision, query
+records, sample-level scene descriptions and species knowledge profiles.
+
+- train.jsonl.gz contains 32,503 training records.
+- val.jsonl.gz contains 3,626 validation records.
+- val_queries.jsonl.gz contains 4,552 validation queries.
+- test_queries.jsonl.gz contains 4,551 test queries.
+- candidates/train_top10.jsonl.gz, val_top10.jsonl.gz and test_top10.jsonl.gz
+  contain ranked Top-10 lists for all 36,312, 4,552 and 4,551 split samples.
+- train_scenes.json.gz, val_scenes.json.gz and test_scenes.json.gz contain
+  36,312, 4,552 and 4,551 scene descriptions.
+- species_profiles.json.gz contains profiles for 50 US-50 species.
+- instructions/manifest.json lists compressed file sizes, record counts and
+  SHA-256 checksums.
+
+All instruction and scene records use sample_id for joining. The instruction
+records contain the task type, semantic source, user question, candidate rank
+and structured Assistant target. Candidate files provide the ranked species,
+scores and taxonomy for every split sample. The Choice field points to the
+corresponding candidate rank. The target fields are ordered as Choice,
+Species, Genus, Family, Life form, Frontend score, Frontend benchmark,
+Confidence, Image description and Species knowledge. Query files contain the
+query fields and an evaluation image description.
+
+Scene descriptions summarize observable Optical RGB+NIR patch characteristics
+and, when available, elevation and slope from the associated geographic record.
+Species profiles contain taxonomy, life form, morphology, habitat, distribution,
+ecology and the composed species_knowledge field.
+
+The language-stage input and structured response are illustrated below.
+
+![Forest-LLaVA language-stage instruction example](preview/figure_4_instruction_example.png)
+
+**Figure 4.** Example of a multimodal input and structured Forest-LLaVA response.
 
 ## Preview
 
@@ -78,39 +117,36 @@ used only for visualization and does not change model input values.
 
 ## Image and annotation access
 
-Download the complete processed images and annotation archives from:
+Download the processed images and annotation archives from the
+[Forest-LLaVA Hugging Face Dataset](https://huggingface.co/datasets/minute1028/forestllava-dataset).
+The Dataset Card documents directory layout, shard sizes, sample counts,
+extraction commands, checksums and the relationship between the split
+protocols.
 
-[Hugging Face Dataset: minute1028/forestllava-dataset](https://huggingface.co/datasets/minute1028/forestllava-dataset)
+## Sources and licensing
 
-The Hugging Face Dataset Card documents the directory layout, shard sizes,
-sample counts, extraction commands, checksums and the relationship between
-the three split protocols. Users can download only the configuration and
-modality required for their experiment.
-
-## Provenance, licensing and limitations
-
-Sample indices, taxonomic labels and associated geographic records originate
+Sample indices, taxonomy labels and associated geographic records originate
 from GlobalGeoTree. GlobalGeoTree is distributed under the Creative Commons
-Attribution 4.0 International licence (CC BY 4.0); please cite the original
-dataset and paper when using these records.
+Attribution 4.0 International licence. Please cite the original dataset and
+paper when using these records.
 
 Optical patches were derived from USDA FSA NAIP imagery. MSI and SAR patches
-contain modified Copernicus Sentinel data processed by the Forest-LLaVA
-preprocessing pipeline. Please retain the attribution of GlobalGeoTree,
-USDA/FSA/NAIP and Copernicus/ESA, and comply with the terms of the particular
-upstream product and acquisition year. The detailed notices are maintained in
-the [Hugging Face third-party data notice](https://huggingface.co/datasets/minute1028/forestllava-dataset/blob/main/licenses/THIRD_PARTY_NOTICES.md).
-The applicable upstream terms control third-party source material; this
-repository does not grant broader rights.
+contain modified Copernicus Sentinel data processed for this dataset. Please
+retain the attribution of GlobalGeoTree, USDA/FSA/NAIP and Copernicus/ESA and
+comply with the terms of the applicable upstream product and acquisition year.
+The detailed notices are maintained in the [Hugging Face third-party data
+notice](https://huggingface.co/datasets/minute1028/forestllava-dataset/blob/main/licenses/THIRD_PARTY_NOTICES.md).
 
-Because the records originate from open observations, the dataset inherits
-their geographic sampling pattern. The formal split is intended for comparable
-class-stratified model evaluation, while the spatial hold-out provides a
-complementary local-proximity sensitivity protocol.
+Species profiles were compiled from online botanical references, including
+Flora of China, iPlant, the USDA Forest Service Fire Effects Information System,
+Baidu Baike and Wikipedia. Taxonomic and common-name metadata were supplemented
+from GBIF and iNaturalist. The terms of each upstream dataset and imagery
+product continue to apply to those materials. [Flora of China](http://www.efloras.org/flora_page.aspx?flora_id=2),
+[iPlant](https://www.iplant.cn/), [USDA Forest Service FEIS](https://www.feis-crs.org/feis/),
+[Baidu Baike](https://baike.baidu.com/), [Wikipedia](https://en.wikipedia.org/),
+[GBIF](https://www.gbif.org/) and [iNaturalist](https://www.inaturalist.org/).
 
 ## Citation
 
-When using this dataset, please cite the Forest-LLaVA paper, the GlobalGeoTree
-source dataset, and the relevant NAIP, Sentinel-1 and Sentinel-2 products. The
-Hugging Face Dataset Card contains the current release record and attribution
-notices.
+When using this dataset, cite the Forest-LLaVA paper, the GlobalGeoTree source
+dataset and the relevant NAIP, Sentinel-1 and Sentinel-2 products.

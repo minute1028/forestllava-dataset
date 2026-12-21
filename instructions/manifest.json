@@ -1,0 +1,60 @@
+{
+  "schema_version": "forestllava-instruction-data-1",
+  "files": {
+    "candidates/test_top10.jsonl.gz": {
+      "sha256": "75a4feea33f432f1cdde7522171d1e762fa4366b814c8e60ce195836593cc966",
+      "bytes": 382867,
+      "records": 4551
+    },
+    "candidates/train_top10.jsonl.gz": {
+      "sha256": "3ff309baf118ed4ff5a68e2754468b53087bb27eec1404b37751ced5badc8df9",
+      "bytes": 3048683,
+      "records": 36312
+    },
+    "candidates/val_top10.jsonl.gz": {
+      "sha256": "28dec1aff9112e1402357185e5b406ab3dede00233474c585fd3d3e43ad5177c",
+      "bytes": 383563,
+      "records": 4552
+    },
+    "species_profiles.json.gz": {
+      "sha256": "9566b47d2eda7036f9619022d264d42cb932fe14b394b54eb37ea8aaffaf6e38",
+      "bytes": 12941,
+      "records": 50
+    },
+    "test_queries.jsonl.gz": {
+      "sha256": "5b5dc5dfe75d06d7ee1d48187de8a4ada103ffc4025e530889e0f812d1608708",
+      "bytes": 59747,
+      "records": 4551
+    },
+    "test_scenes.json.gz": {
+      "sha256": "b2b61cf9e30ff83181689fd349534383865173ad23982497b05a0ded096856ca",
+      "bytes": 103519,
+      "records": 4551
+    },
+    "train.jsonl.gz": {
+      "sha256": "df82ba4cbba745d16bb2524e27c3c75bbcc0032c84e1f7f07716c51cc5c63db0",
+      "bytes": 5796977,
+      "records": 32503
+    },
+    "train_scenes.json.gz": {
+      "sha256": "8f08ee1c9b5853cf0dc63ac08650cf7e9749ea34b0f07bd12bd214c220c2829c",
+      "bytes": 778552,
+      "records": 36312
+    },
+    "val.jsonl.gz": {
+      "sha256": "6f69c9dac03142b36f8d81b46e961217c8229bd10b3717900d6009194421d1f0",
+      "bytes": 647476,
+      "records": 3626
+    },
+    "val_queries.jsonl.gz": {
+      "sha256": "7fdcfdf7e79db356239c5d1993d18a4f1e6939dd66fbb462d5c6bff8c9d07eaf",
+      "bytes": 59777,
+      "records": 4552
+    },
+    "val_scenes.json.gz": {
+      "sha256": "542829443457a3f48d7ee450344ea54709063810073cb496159c3185601e77c7",
+      "bytes": 103818,
+      "records": 4552
+    }
+  }
+}
