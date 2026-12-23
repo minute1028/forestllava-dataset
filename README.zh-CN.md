@@ -2,7 +2,7 @@
 
 English version：[README.md](README.md)
 
-Forest-LLaVA 是面向树种识别和结构化视觉语言研究的多模态遥感数据集。本仓库提供论文对应的数据划分 CSV、预览图和语言阶段指令数据。处理后的 Optical、MSI 和 SAR 影像以及标签记录发布在
+Forest-LLaVA 是面向树种识别和结构化视觉语言研究的多模态遥感数据集。本仓库提供论文对应的数据划分 CSV、数据集构建脚本、预览图和语言阶段指令数据。处理后的 Optical、MSI 和 SAR 影像以及标签记录发布在
 [Forest-LLaVA Hugging Face 数据集仓库](https://huggingface.co/datasets/minute1028/forestllava-dataset)。
 
 ## 仓库内容
@@ -28,6 +28,17 @@ Forest-LLaVA 是面向树种识别和结构化视觉语言研究的多模态遥�
       val_scenes.json.gz
       test_scenes.json.gz
       species_profiles.json.gz
+    dataset_build/
+      README.md
+      README.zh-CN.md
+      requirements.txt
+      select_species.py
+      build_splits.py
+      download_imagery.py
+      quality_control.py
+      preview_review.py
+      configs/
+        formal_species_lists.csv
 
 划分 CSV 使用 sample_id 作为样本级关联键，保留 GlobalGeoTree 的四层级分类学标签、坐标、来源、记录年份和有效性字段。影像文件名可以通过开头的数字 sample_id 与划分记录对应。
 
@@ -40,6 +51,10 @@ Forest-LLaVA 是面向树种识别和结构化视觉语言研究的多模态遥�
 | US-200 common-OMS | 138,721 | 17,248 | 17,386 | 200 | 扩展类别基准 |
 
 类别分层划分优先保证类别覆盖和近似的类内均衡，不保证空间独立。空间预留划分使用 0.25° 空间分块，并在训练集与验证/测试样本之间设置 1 km 中心点距离缓冲。US-200 包含 US-50 记录，因此两个配置会共享部分影像 patch。
+
+## 数据集构建脚本
+
+[`dataset_build/`](dataset_build/README.zh-CN.md) 目录保存数据集构建脚本，包括点位记录筛选、划分生成、Google Earth Engine 影像下载、自动质量核验和预览图导出。依赖和命令见 [`dataset_build/README.zh-CN.md`](dataset_build/README.zh-CN.md)。原始 GlobalGeoTree 记录和源影像不包含在本仓库中，其条款见下文“来源与许可证”。
 
 ## 数据来源与模态
 

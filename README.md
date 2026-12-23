@@ -4,9 +4,9 @@
 
 Forest-LLaVA is a multimodal remote-sensing dataset for tree-species
 recognition and structured vision-language research. This repository provides
-the paper-aligned split CSV files, lightweight previews, and language-stage
-instruction data. Processed Optical, MSI and SAR image archives together with
-the annotation records are available from the
+the paper-aligned split CSV files, dataset construction scripts, lightweight
+previews, and language-stage instruction data. Processed Optical, MSI and SAR
+image archives together with the annotation records are available from the
 [Forest-LLaVA Hugging Face Dataset repository](https://huggingface.co/datasets/minute1028/forestllava-dataset).
 
 ## Repository contents
@@ -33,6 +33,17 @@ the annotation records are available from the
       test_scenes.json.gz
       species_profiles.json.gz
       manifest.json
+    dataset_build/
+      README.md
+      README.zh-CN.md
+      requirements.txt
+      select_species.py
+      build_splits.py
+      download_imagery.py
+      quality_control.py
+      preview_review.py
+      configs/
+        formal_species_lists.csv
 
 Split CSV files use sample_id as the sample-level join key. They retain the
 four GlobalGeoTree taxonomy levels, coordinates, source, observation year and
@@ -52,6 +63,10 @@ within-class balance. It does not guarantee spatial independence. The spatial
 hold-out uses 0.25° spatial blocks and a 1 km centre-to-centre buffer between
 training and validation/test samples. US-200 includes the US-50 records, so
 the two configurations share some image patches.
+
+## Dataset construction scripts
+
+The [`dataset_build/`](dataset_build/README.md) directory contains the scripts used to construct the dataset: point-record selection, split generation, Google Earth Engine imagery download, automatic quality control, and preview export. See [`dataset_build/README.md`](dataset_build/README.md) for dependencies and commands. Raw GlobalGeoTree records and source imagery are not included; see the "Sources and licensing" section below.
 
 ## Data sources and modalities
 
