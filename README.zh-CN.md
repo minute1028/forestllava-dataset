@@ -28,6 +28,7 @@ Forest-LLaVA 是面向树种识别和结构化视觉语言研究的多模态遥�
       val_scenes.json.gz
       test_scenes.json.gz
       species_profiles.json.gz
+      manifest.json
     dataset_build/
       README.md
       README.zh-CN.md
@@ -36,6 +37,7 @@ Forest-LLaVA 是面向树种识别和结构化视觉语言研究的多模态遥�
       build_splits.py
       download_imagery.py
       quality_control.py
+      filter_valid_splits.py
       preview_review.py
       configs/
         formal_species_lists.csv
@@ -54,7 +56,9 @@ Forest-LLaVA 是面向树种识别和结构化视觉语言研究的多模态遥�
 
 ## 数据集构建脚本
 
-[`dataset_build/`](dataset_build/README.zh-CN.md) 目录保存数据集构建脚本，包括点位记录筛选、划分生成、Google Earth Engine 影像下载、自动质量核验和预览图导出。依赖和命令见 [`dataset_build/README.zh-CN.md`](dataset_build/README.zh-CN.md)。原始 GlobalGeoTree 记录和源影像不包含在本仓库中，其条款见下文“来源与许可证”。
+[`dataset_build/`](dataset_build/README.zh-CN.md) 目录保存数据集构建脚本，包括点位记录筛选、划分生成、Google Earth Engine 影像下载、自动质量核验、有效划分过滤和预览图导出。依赖和命令见 [`dataset_build/README.zh-CN.md`](dataset_build/README.zh-CN.md)。原始 GlobalGeoTree 记录和源影像不包含在本仓库中，其条款见下文“来源与许可证”。
+
+以每个物种 1,000 个点位为起点，US-50 初始划分包含训练集 40,000 条、验证集 5,000 条和测试集 5,000 条记录。`filter_valid_splits.py` 会移除未通过自动影像和标签核验的样本，生成公开的 US-50 划分，包含训练集 36,312 条、验证集 4,552 条和测试集 4,551 条样本。
 
 ## 数据来源与模态
 

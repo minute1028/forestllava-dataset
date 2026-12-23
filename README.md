@@ -41,6 +41,7 @@ image archives together with the annotation records are available from the
       build_splits.py
       download_imagery.py
       quality_control.py
+      filter_valid_splits.py
       preview_review.py
       configs/
         formal_species_lists.csv
@@ -66,7 +67,9 @@ the two configurations share some image patches.
 
 ## Dataset construction scripts
 
-The [`dataset_build/`](dataset_build/README.md) directory contains the scripts used to construct the dataset: point-record selection, split generation, Google Earth Engine imagery download, automatic quality control, and preview export. See [`dataset_build/README.md`](dataset_build/README.md) for dependencies and commands. Raw GlobalGeoTree records and source imagery are not included; see the "Sources and licensing" section below.
+The [`dataset_build/`](dataset_build/README.md) directory contains the scripts used to construct the dataset: point-record selection, split generation, Google Earth Engine imagery download, automatic quality control, valid-split filtering, and preview export. See [`dataset_build/README.md`](dataset_build/README.md) for dependencies and commands. Raw GlobalGeoTree records and source imagery are not included; see the "Sources and licensing" section below.
+
+Starting from 1,000 points per species, the initial US-50 split contains 40,000 training, 5,000 validation, and 5,000 test records. `filter_valid_splits.py` removes samples that fail the automatic image and label checks and produces the released US-50 split of 36,312 training, 4,552 validation, and 4,551 test samples.
 
 ## Data sources and modalities
 
